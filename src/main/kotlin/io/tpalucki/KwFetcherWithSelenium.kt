@@ -1,47 +1,51 @@
 import org.openqa.selenium.By
+import org.openqa.selenium.Keys
 import org.openqa.selenium.WebDriver
 import org.openqa.selenium.chrome.ChromeDriver
 import org.openqa.selenium.chrome.ChromeOptions
 import java.util.concurrent.TimeUnit
+
+fun main() {
+//    KR1P/00579925/4
+    val kodWydzialu = "KR1P"
+    val numerKW = "00579925"
+    val cyfraKontrolna = "4"
+
+    wyszukajKW(kodWydzialu, numerKW, cyfraKontrolna)
+}
 
 fun wyszukajKW(
     kodWydzialu: String,
     numerKW: String,
     cyfraKontrolna: String,
 ) {
-    // Ustaw ścieżkę do chromedriver.exe dla macOS.  Upewnij się, że masz odpowiednią wersję
-    // chromedrivera dla Twojej wersji Chrome.  Możesz pobrać stąd:
-    // https://chromedriver.chromium.org/downloads
     System.setProperty("webdriver.chrome.driver", "/opt/homebrew/bin/chromedriver") // Zaktualizuj ścieżkę
 
-    // Opcje przeglądarki Chrome
     val options = ChromeOptions()
     options.addArguments("--start-maximized") // Opcjonalnie: Uruchom przeglądarkę na pełnym ekranie
-    // options.addArguments("--headless")  // Opcjonalnie: Uruchom w trybie headless (bez okna przeglądarki)
+    options.addArguments("--remote-allow-origins=*") // Opcjonalnie: Uruchom przeglądarkę na pełnym ekranie
+//    options.addArguments("--headless") // Opcjonalnie: Uruchom w trybie headless (bez okna przeglądarki)
+//    options.addArguments(
+//        "user-agent=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36",
+//    )
 
-    // Ustawienia eksperymentalne
-//    val capabilities = DesiredCapabilities.chrome()
-//    capabilities.setCapability("acceptInsecureCerts", true) // akceptacja certyfikatów
-
-    // Inicjalizacja ChromeDriver z opcjami
     val driver: WebDriver = ChromeDriver(options)
 
-    // Ustawienie implicit wait.  Selenium będzie czekać na pojawienie się
-    // elementów przez określony czas przed rzuceniem wyjątku.
-    driver.manage().timeouts().implicitlyWait(10, TimeUnit.SECONDS)
+    driver.manage().timeouts().implicitlyWait(5, TimeUnit.SECONDS)
 
     try {
-        // Otwórz stronę
         driver.get("https://przegladarka-ekw.ms.gov.pl/eukw_prz/KsiegiWieczyste/wyszukiwanieKW")
+//        driver.get("https://google.com")
+        println("Strona załadowana")
 
         // Znajdź pola formularza i wprowadź dane
         val kodWydzialuInput = driver.findElement(By.id("kodWydzialuInput"))
-        kodWydzialuInput.sendKeys(kodWydzialu)
+        kodWydzialuInput.sendKeys(kodWydzialu, Keys.ENTER)
 
-        val numerKsiegiWieczystejInput = driver.findElement(By.id("numerKsiegiWieczystejInput"))
+        val numerKsiegiWieczystejInput = driver.findElement(By.id("numerKsiegiWieczystej"))
         numerKsiegiWieczystejInput.sendKeys(numerKW)
 
-        val cyfraKontrolnaInput = driver.findElement(By.id("cyfraKontrolnaInput"))
+        val cyfraKontrolnaInput = driver.findElement(By.id("cyfraKontrolna"))
         cyfraKontrolnaInput.sendKeys(cyfraKontrolna)
 
         // Znajdź i kliknij przycisk "Wyszukaj" (możliwe, że będziesz musiał dostosować selektor)
@@ -74,13 +78,4 @@ fun wyszukajKW(
         // Zamknij przeglądarkę po zakończeniu (nawet jeśli wystąpił wyjątek)
         driver.quit()
     }
-}
-
-fun main() {
-//    KR1P/00579925/4
-    val kodWydzialu = "KR1P"
-    val numerKW = "00579925"
-    val cyfraKontrolna = "4"
-
-    wyszukajKW(kodWydzialu, numerKW, cyfraKontrolna)
 }
