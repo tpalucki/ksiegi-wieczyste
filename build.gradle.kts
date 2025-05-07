@@ -23,6 +23,8 @@ dependencies {
     implementation("it.skrape:skrapeit:1.3.0-alpha.2")
     implementation("it.skrape:skrapeit-browser-fetcher:1.3.0-alpha.2")
 
+    implementation("org.seleniumhq.selenium:selenium-java:4.5.0")
+
     testImplementation("io.quarkus:quarkus-junit5")
     testImplementation("io.rest-assured:rest-assured")
 }

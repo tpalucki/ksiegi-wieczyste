@@ -5,14 +5,14 @@ import it.skrape.fetcher.BrowserFetcher
 import it.skrape.fetcher.response
 import it.skrape.fetcher.skrape
 
-fun main() {
-//    KR1P/00579925/4
-    val kodWydzialu = "KR1P"
-    val numerKW = "00579925"
-    val cyfraKontrolna = "4"
-
-    wyslijFormularzKW(kodWydzialu, numerKW, cyfraKontrolna)
-}
+// fun main() {
+// //    KR1P/00579925/4
+//    val kodWydzialu = "KR1P"
+//    val numerKW = "00579925"
+//    val cyfraKontrolna = "4"
+//
+//    wyslijFormularzKW(kodWydzialu, numerKW, cyfraKontrolna)
+// }
 
 fun wyslijFormularzKW(
     kodWydzialu: String,
