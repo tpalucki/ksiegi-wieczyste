@@ -57,9 +57,10 @@ fun wyszukajKW(
         Thread.sleep(5000) // Proste czekanie, *NIEZALECANE* - użyj WebDriverWait z ExpectedCondition
 
         println("XXX Received")
-        println("XXX Page source: ${driver.pageSource}")
+//        println("XXX Page source: ${driver.pageSource}")
         // Pobierz dane z wynikowej strony.  To jest tylko przykład.  Musisz
         // dostosować selektory do konkretnej struktury HTML strony wynikowej.
+        // TODO fix the selectors in the result page
         val tytulDzialu1 = driver.findElement(By.xpath("//h2[contains(text(),'Dział I-O')]"))
         println("Tytuł Działu I-O: ${tytulDzialu1.text}")
 
