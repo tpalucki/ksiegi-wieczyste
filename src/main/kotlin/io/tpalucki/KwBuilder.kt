@@ -4,8 +4,7 @@ import jakarta.inject.Singleton
 
 @Singleton
 class KwBuilder {
-    fun appendControlNumber(kwBase: String): Result<String> {
-//        val numerKW = "$code/$number"
+    fun getControlNumber(kwBase: String): Result<String> {
         val wartosciZnakow =
             mapOf(
                 '0' to 0,
@@ -49,14 +48,18 @@ class KwBuilder {
 
         var indeksWagi = 0
         for (znak in kwBase) {
-            val wartoscZnaku = wartosciZnakow[znak.uppercaseChar()] ?: return Result.failure(IllegalArgumentException()) // Obsługa nieznanego znaku
+            val wartoscZnaku =
+                wartosciZnakow[znak.uppercaseChar()]
+                    ?: return Result.failure(IllegalArgumentException()) // Obsługa nieznanego znaku
             suma += wartoscZnaku * wagi[indeksWagi % wagi.size]
             indeksWagi++
         }
 
         val controlSum = "${suma % 10}"
-        return Result.success("$kwBase/$controlSum")
+        return Result.success(controlSum)
     }
+
+    fun appendControlNumber(kwBase: String): Result<String> = Result.success("$kwBase/${getControlNumber(kwBase).getOrThrow()}")
 
     fun generateBaseFor(
         code: String,

@@ -1,9 +1,10 @@
 import org.openqa.selenium.By
+import org.openqa.selenium.Cookie
 import org.openqa.selenium.Keys
 import org.openqa.selenium.WebDriver
 import org.openqa.selenium.chrome.ChromeDriver
 import org.openqa.selenium.chrome.ChromeOptions
-import java.util.concurrent.TimeUnit
+import java.time.Duration
 
 fun main() {
 //    KR1P/00579925/4
@@ -12,6 +13,13 @@ fun main() {
     val cyfraKontrolna = "4"
 
     wyszukajKW(kodWydzialu, numerKW, cyfraKontrolna)
+
+//    val kwBuilder = KwBuilder()
+    val numerKw2 = "00579926"
+//    val cyfraKontrolna2 = kwBuilder.getControlNumber(numerKw2).getOrThrow()
+    val cyfraKontrolna2 = "1"
+
+    wyszukajKW(kodWydzialu, numerKw2, cyfraKontrolna2)
 }
 
 fun wyszukajKW(
@@ -30,12 +38,10 @@ fun wyszukajKW(
 //    )
 
     val driver: WebDriver = ChromeDriver(options)
-
-    driver.manage().timeouts().implicitlyWait(5, TimeUnit.SECONDS)
+    driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5))
 
     try {
         driver.get("https://przegladarka-ekw.ms.gov.pl/eukw_prz/KsiegiWieczyste/wyszukiwanieKW")
-//        driver.get("https://google.com")
         println("Strona załadowana")
 
         // Znajdź pola formularza i wprowadź dane
@@ -54,29 +60,49 @@ fun wyszukajKW(
         wyszukajButton.click()
 
         // Poczekaj na załadowanie wyników (możesz potrzebować bardziej zaawansowanego czekania)
-        Thread.sleep(5000) // Proste czekanie, *NIEZALECANE* - użyj WebDriverWait z ExpectedCondition
+        Thread.sleep(2) // Proste czekanie, *NIEZALECANE* - użyj WebDriverWait z ExpectedCondition
+//        val wait = WebDriverWait(driver, Duration.ofSeconds(10))
+//        wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("//*[@id=\"content-wrapper\"]")))
 
         println("XXX Received")
-//        println("XXX Page source: ${driver.pageSource}")
-        // Pobierz dane z wynikowej strony.  To jest tylko przykład.  Musisz
-        // dostosować selektory do konkretnej struktury HTML strony wynikowej.
-        // TODO fix the selectors in the result page
-        val tytulDzialu1 = driver.findElement(By.xpath("//h2[contains(text(),'Dział I-O')]"))
-        println("Tytuł Działu I-O: ${tytulDzialu1.text}")
+        val numerKsiegi = driver.findElement(By.xpath("//*[@id=\"content-wrapper\"]/div/div[3]/div[1]/div[2]/div"))
+        println("Numer ksiegi: ${numerKsiegi.text}")
 
-        // val wynik = driver.findElement(By.id("wynikWyszukiwania"))  //To jest bardzo ogólne i prawdopodobnie nie zadziała
-        // println("Wynik wyszukiwania: ${wynik.text}")
+        val typKsiegi = driver.findElement(By.xpath("//*[@id=\"content-wrapper\"]/div/div[3]/div[2]/div[2]/div"))
+        println("Typ ksiegi: ${typKsiegi.text}")
+
+        val dataZapisaniaKsiegi =
+            driver.findElement(By.xpath("//*[@id=\"content-wrapper\"]/div/div[3]/div[4]/div[2]/div"))
+        println("Data zapisania: ${dataZapisaniaKsiegi.text}")
+
+        val dataZamknieciaKsiegi =
+            driver.findElement(By.xpath("//*[@id=\"content-wrapper\"]/div/div[3]/div[5]/div[2]/div"))
+        println("Data zamknięcia: ${dataZamknieciaKsiegi.text}")
+
+        val polozenie = driver.findElement(By.xpath("//*[@id=\"content-wrapper\"]/div/div[3]/div[6]/div[2]/div/p[1]"))
+        println("Położenie - cz. 1: ${polozenie.text}")
+
+        val polozenie2 = driver.findElement(By.xpath("//*[@id=\"content-wrapper\"]/div/div[3]/div[6]/div[2]/div/p[2]"))
+        println("Położenie - cz. 2: ${polozenie2.text}")
+
+        val wlasciciel = driver.findElement(By.xpath("//*[@id=\"content-wrapper\"]/div/div[3]/div[7]/div[2]/div"))
+        println("Właściciel: ${wlasciciel.text}")
 
         // Zapisz ciasteczka
-        val cookies = driver.manage().cookies
-        println("Ciasteczka:")
-        for (cookie in cookies) {
-            println("${cookie.name}: ${cookie.value}")
-        }
+        val cookies = driver.manage().cookies.print()
     } catch (e: Exception) {
         println("Wystąpił błąd: ${e.message}")
     } finally {
         // Zamknij przeglądarkę po zakończeniu (nawet jeśli wystąpił wyjątek)
+        driver.close()
         driver.quit()
     }
+}
+
+private fun Set<Cookie>.print(): Set<Cookie> {
+    println("Cookies:")
+    for (cookie in this) {
+        println("${cookie.name}: ${cookie.value}")
+    }
+    return this
 }
