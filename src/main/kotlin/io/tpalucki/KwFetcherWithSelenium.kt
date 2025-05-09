@@ -1,3 +1,4 @@
+import io.tpalucki.KwBuilder
 import org.openqa.selenium.By
 import org.openqa.selenium.Cookie
 import org.openqa.selenium.Keys
@@ -12,14 +13,19 @@ fun main() {
     val numerKW = "00579925"
     val cyfraKontrolna = "4"
 
-    wyszukajKW(kodWydzialu, numerKW, cyfraKontrolna)
+//    wyszukajKW(kodWydzialu, numerKW, cyfraKontrolna)
 
-//    val kwBuilder = KwBuilder()
-    val numerKw2 = "00579926"
-//    val cyfraKontrolna2 = kwBuilder.getControlNumber(numerKw2).getOrThrow()
-    val cyfraKontrolna2 = "1"
+//    val numerKw2 = "00579926"
+//    val cyfraKontrolna2 = "1"
+//    wyszukajKW(kodWydzialu, numerKw2, cyfraKontrolna2)
 
-    wyszukajKW(kodWydzialu, numerKw2, cyfraKontrolna2)
+//    val numerKw3 = "00000001"
+//    val cyfraKontrolna3 = "2"
+//    wyszukajKW(kodWydzialu, numerKw3, cyfraKontrolna3)
+
+    val numerKw4 = "00000002"
+    val cyfraKontrolna4 = KwBuilder().getControlNumber("$kodWydzialu/$numerKw4").getOrThrow()
+    wyszukajKW(kodWydzialu, numerKw4, cyfraKontrolna4)
 }
 
 fun wyszukajKW(
@@ -79,17 +85,29 @@ fun wyszukajKW(
             driver.findElement(By.xpath("//*[@id=\"content-wrapper\"]/div/div[3]/div[5]/div[2]/div"))
         println("Data zamknięcia: ${dataZamknieciaKsiegi.text}")
 
-        val polozenie = driver.findElement(By.xpath("//*[@id=\"content-wrapper\"]/div/div[3]/div[6]/div[2]/div/p[1]"))
-        println("Położenie - cz. 1: ${polozenie.text}")
+//        val polozenie = driver.findElement(By.xpath("//*[@id=\"content-wrapper\"]/div/div[3]/div[6]/div[2]/div/p[1]"))
+//        println("Położenie - cz. 1: ${polozenie.text}")
 
-        val polozenie2 = driver.findElement(By.xpath("//*[@id=\"content-wrapper\"]/div/div[3]/div[6]/div[2]/div/p[2]"))
-        println("Położenie - cz. 2: ${polozenie2.text}")
+//        val polozenie2 = driver.findElement(By.xpath("//*[@id=\"content-wrapper\"]/div/div[3]/div[6]/div[2]/div/p[2]"))
+//        println("Położenie - cz. 2: ${polozenie2.text}")
 
-        val wlasciciel = driver.findElement(By.xpath("//*[@id=\"content-wrapper\"]/div/div[3]/div[7]/div[2]/div"))
-        println("Właściciel: ${wlasciciel.text}")
+        // todo sprawdzic polozenia
+        // *[@id="content-wrapper"]/div/div[3]/div[6]/div[2]/div/p[position() >= 1 and position() <= 5]
+        val polozenia =
+            driver.findElements(By.xpath("//*[@id=\"content-wrapper\"]/div/div[3]/div[6]/div[2]/div/p[position() >= 1]"))
+        for (polozenie in polozenia) {
+            println("Położenie: ${polozenie.text}")
+        }
 
-        // Zapisz ciasteczka
-        val cookies = driver.manage().cookies.print()
+        val wlasciciele =
+            driver.findElements(By.xpath("//*[@id=\"content-wrapper\"]/div/div[3]/div[7]/div[2]/div/p[position() >= 1]"))
+//        println("Właściciel: ${wlasciciel.text}")
+        for (wlasciciel in wlasciciele) {
+            println("Właściciel: ${wlasciciel.text}")
+        }
+
+        // TODO Zapisz ciasteczka
+//        val cookies = driver.manage().cookies.print()
     } catch (e: Exception) {
         println("Wystąpił błąd: ${e.message}")
     } finally {
