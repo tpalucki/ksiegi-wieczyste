@@ -17,11 +17,9 @@ dependencies {
     implementation(enforcedPlatform("$quarkusPlatformGroupId:$quarkusPlatformArtifactId:$quarkusPlatformVersion"))
     implementation("io.quarkus:quarkus-kotlin")
     implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8")
+    implementation("io.github.oshai:kotlin-logging-jvm:7.0.3")
     implementation("io.quarkus:quarkus-arc")
     implementation("io.quarkus:quarkus-rest")
-
-    implementation("it.skrape:skrapeit:1.3.0-alpha.2")
-    implementation("it.skrape:skrapeit-browser-fetcher:1.3.0-alpha.2")
 
     implementation("org.seleniumhq.selenium:selenium-java:4.5.0")
 

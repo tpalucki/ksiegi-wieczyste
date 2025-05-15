@@ -1,12 +1,12 @@
-package io.tpalucki
+package io.tpalucki.landregistry
 
 data class LandRegisterId(
-    val areaCode: AreaCode,
-    val landNumber: LandNumber,
+    val departmentCode: DepartmentCode,
+    val registryNumber: RegistryNumber,
     val controlCode: ControlCode,
 )
 
-data class AreaCode(
+data class DepartmentCode(
     val value: String,
 ) {
     init {
@@ -14,10 +14,10 @@ data class AreaCode(
     }
 }
 
-data class LandNumber(
+data class RegistryNumber(
     private val value: String,
 ) {
-    val formattedValue: String
+    private val formattedValue: String
 
     init {
         require(value.all { it.isDigit() }) { "LandNumber must contain only digits." }
