@@ -1,7 +1,7 @@
 package io.tpalucki.departments
 
-import io.tpalucki.landregistry.model.DepartmentCode
+import io.tpalucki.landregistry.model.Department
 
 interface GetDepartments {
-    fun getDepartments(): List<DepartmentCode>
+    fun getDepartments(): List<Department>
 }

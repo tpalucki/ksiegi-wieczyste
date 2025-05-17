@@ -1,6 +1,6 @@
 package io.tpalucki.departments
 
-import io.tpalucki.landregistry.model.DepartmentCode
+import io.tpalucki.landregistry.model.Department
 import jakarta.ws.rs.GET
 import jakarta.ws.rs.Path
 import jakarta.ws.rs.Produces
@@ -15,5 +15,5 @@ class DepartmentsResource(
 ) {
     @GET
     @Produces(MediaType.APPLICATION_JSON)
-    fun getDepartments(): List<DepartmentCode> = getDepartments.getDepartments()
+    fun getDepartments(): List<Department> = getDepartments.getDepartments()
 }

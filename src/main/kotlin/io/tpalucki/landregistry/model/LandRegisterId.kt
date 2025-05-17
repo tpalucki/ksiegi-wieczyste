@@ -6,11 +6,12 @@ data class LandRegisterId(
     val controlCode: ControlCode,
 )
 
-data class DepartmentCode(
-    val value: String,
+data class Department(
+    val code: DepartmentCode,
+    val name: String,
 ) {
     init {
-        require(value.length == 4) { "AreaCode must have exactly 4 characters." }
+        require(code.length == 4) { "AreaCode must have exactly 4 characters." }
     }
 }
 

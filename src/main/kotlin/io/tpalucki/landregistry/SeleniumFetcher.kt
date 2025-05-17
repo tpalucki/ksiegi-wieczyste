@@ -12,7 +12,7 @@ class SeleniumFetcher(
     private val driverProvider: DriverProvider,
 ) {
     fun fetch(
-        departmentCode: String,
+        departmentCode: DepartmentCode,
         registryNumber: String,
         controlNumber: String,
     ): LandRegistryLookup? {
@@ -51,7 +51,7 @@ class SeleniumFetcher(
             return LandRegistryLookup(
                 identifier =
                     LandRegisterId(
-                        departmentCode = DepartmentCode(departmentCode),
+                        departmentCode = departmentCode,
                         registryNumber = RegistryNumber(registryNumber),
                         controlCode = ControlCode(controlNumber.toInt()),
                     ),
@@ -64,7 +64,6 @@ class SeleniumFetcher(
             )
         } catch (e: Exception) {
             logger.warn { "Error while scraping: ${e.message}" }
-        } finally {
         }
         return null
     }
