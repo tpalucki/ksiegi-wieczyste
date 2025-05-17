@@ -1,4 +1,4 @@
-package io.tpalucki.landregistry
+package io.tpalucki.landregistry.model
 
 data class LandRegisterId(
     val departmentCode: DepartmentCode,

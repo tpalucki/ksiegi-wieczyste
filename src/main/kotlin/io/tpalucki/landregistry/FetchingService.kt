@@ -2,6 +2,7 @@ package io.tpalucki.landregistry
 
 import SeleniumFetcher
 import io.tpalucki.KwBuilder
+import io.tpalucki.landregistry.model.LandRegistryLookup
 import jakarta.inject.Singleton
 
 @Singleton

@@ -1,6 +1,6 @@
 import io.github.oshai.kotlinlogging.KotlinLogging
 import io.tpalucki.driver.DriverProvider
-import io.tpalucki.landregistry.*
+import io.tpalucki.landregistry.model.*
 import jakarta.inject.Singleton
 import org.openqa.selenium.By
 import org.openqa.selenium.Keys
@@ -65,9 +65,6 @@ class SeleniumFetcher(
         } catch (e: Exception) {
             logger.warn { "Error while scraping: ${e.message}" }
         } finally {
-            // Close the browser (event after exception)
-//            driver.close()
-//            driver.quit()
         }
         return null
     }

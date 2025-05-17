@@ -25,6 +25,7 @@ class ChromeDriverProvider : DriverProvider {
 
     @PreDestroy
     fun cleanup() {
+        // Close the browser (event after exception)
         driver.close()
         driver.quit()
     }

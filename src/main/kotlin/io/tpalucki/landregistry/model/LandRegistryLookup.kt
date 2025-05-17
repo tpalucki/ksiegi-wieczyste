@@ -1,9 +1,4 @@
-package io.tpalucki.landregistry
-
-typealias RegistryType = String
-typealias Location = String
-typealias Owner = String
-typealias RegistryNumberString = String
+package io.tpalucki.landregistry.model
 
 data class LandRegistryLookup(
     val identifier: LandRegisterId,
