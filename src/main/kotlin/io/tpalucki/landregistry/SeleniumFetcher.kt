@@ -1,38 +1,24 @@
 import io.github.oshai.kotlinlogging.KotlinLogging
+import io.tpalucki.driver.DriverProvider
 import io.tpalucki.landregistry.*
 import jakarta.inject.Singleton
 import org.openqa.selenium.By
 import org.openqa.selenium.Keys
-import org.openqa.selenium.WebDriver
-import org.openqa.selenium.chrome.ChromeDriver
-import org.openqa.selenium.chrome.ChromeOptions
-import java.time.Duration
 
 private val logger = KotlinLogging.logger {}
 
 @Singleton
-class SeleniumFetcher {
+class SeleniumFetcher(
+    private val driverProvider: DriverProvider,
+) {
     fun fetch(
         departmentCode: String,
         registryNumber: String,
         controlNumber: String,
     ): LandRegistryLookup? {
-        System.setProperty("webdriver.chrome.driver", "/opt/homebrew/bin/chromedriver") // Zaktualizuj ścieżkę
-
-        val options = ChromeOptions()
-        options.addArguments("--start-maximized") // Opcjonalnie: Uruchom przeglądarkę na pełnym ekranie
-        options.addArguments("--remote-allow-origins=*") // Opcjonalnie: Uruchom przeglądarkę na pełnym ekranie
-        // options.addArguments("--headless") // Opcjonalnie: Uruchom w trybie headless (bez okna przeglądarki)
-        // options.addArguments(
-        //     "user-agent=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36",
-        // )
-
-        val driver: WebDriver = ChromeDriver(options)
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5))
-
+        val driver = driverProvider.getDriver()
         try {
             driver.get("https://przegladarka-ekw.ms.gov.pl/eukw_prz/KsiegiWieczyste/wyszukiwanieKW")
-            logger.info { "Page loaded" }
 
             val departmentCodeInput = driver.findElement(By.id("kodWydzialuInput"))
             departmentCodeInput.sendKeys(departmentCode, Keys.ENTER)
@@ -80,8 +66,8 @@ class SeleniumFetcher {
             logger.warn { "Error while scraping: ${e.message}" }
         } finally {
             // Close the browser (event after exception)
-            driver.close()
-            driver.quit()
+//            driver.close()
+//            driver.quit()
         }
         return null
     }

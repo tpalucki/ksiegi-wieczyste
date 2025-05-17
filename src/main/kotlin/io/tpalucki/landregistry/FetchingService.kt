@@ -9,7 +9,7 @@ data class FetchingService(
     private val fetchLandRegistry: SeleniumFetcher,
 ) {
     // TODO replace with proper returned object
-    fun runSampleFetches(): List<String> {
+    fun runSampleFetches(): List<LandRegistryLookup> {
         val code = "KR1P"
         val result1 = fetchLandRegistry.fetch(code, "00579925", "4")
         val result2 = fetchLandRegistry.fetch(code, "00579926", "1")
@@ -19,7 +19,7 @@ data class FetchingService(
         val cyfraKontrolna4 = KwBuilder().getControlNumber("$code/$numerKw4").getOrThrow()
         val result4 = fetchLandRegistry.fetch(code, numerKw4, cyfraKontrolna4)
 
-        return listOf(
+        return listOfNotNull(
             result1,
             result2,
             result3,
