@@ -16,14 +16,14 @@ data class Department(
 }
 
 data class RegistryNumber(
-    private val value: String,
+    private val origValue: String,
 ) {
-    private val formattedValue: String
+    val value: String
 
     init {
-        require(value.all { it.isDigit() }) { "LandNumber must contain only digits." }
-        require(value.length <= 8) { "Land registry number has must have max " }
-        formattedValue = value.padStart(8, '0')
+        require(origValue.all { it.isDigit() }) { "LandNumber must contain only digits." }
+        require(origValue.length <= 8) { "Land registry number has must have max " }
+        value = origValue.padStart(8, '0')
     }
 }
 

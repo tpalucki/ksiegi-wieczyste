@@ -32,7 +32,7 @@ class SeleniumFetcher(
             val searchButton = driver.findElement(By.xpath("//*[@id=\"wyszukaj\"]"))
             searchButton.click()
 
-            // waith for loading
+            // wait for loading
             Thread.sleep(50) // Proste czekanie, *NIEZALECANE* - użyj WebDriverWait z ExpectedCondition
             // val wait = WebDriverWait(driver, Duration.ofSeconds(10))
             // wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("//*[@id=\"content-wrapper\"]")))
